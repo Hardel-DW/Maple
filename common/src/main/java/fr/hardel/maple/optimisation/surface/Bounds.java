@@ -2,10 +2,6 @@ package fr.hardel.maple.optimisation.surface;
 
 import java.util.Arrays;
 
-/**
- * A box over the variables of a stone block: its y, its stone depth above and its stone depth below. Each axis has a lower then an upper limit, both
- * inclusive. The box of a rule holds every block it may fire on, a box may hold more than that but never less.
- */
 final class Bounds {
     static final int Y = 0;
     static final int ABOVE = 2;
@@ -51,10 +47,6 @@ final class Bounds {
         return new Bounds(result);
     }
 
-    /**
-     * The blocks outside this box. Only a box limited on one side has a box as complement: otherwise the outer complement opens to every block and the
-     * inner one closes to none, both still true of the blocks they claim.
-     */
     Bounds complement(boolean outer) {
         if (isNone()) {
             return ALL;
@@ -85,7 +77,6 @@ final class Bounds {
         return this.equals(ALL);
     }
 
-    /** Empty whatever the column: some axis has constant limits the wrong way around. */
     boolean isNone() {
         for (int axis = 0; axis < 6; axis += 2) {
             Limit lower = this.limits[axis];

@@ -3,7 +3,6 @@ package fr.hardel.maple.optimisation.surface;
 import java.util.function.IntSupplier;
 import org.jspecify.annotations.Nullable;
 
-/** One side of a range: a constant, or read from the column as offset + multiplier * source. */
 record Limit(int offset, int multiplier, @Nullable IntSupplier source) {
     static final Limit LOWEST = constant(Integer.MIN_VALUE);
     static final Limit HIGHEST = constant(Integer.MAX_VALUE);
@@ -32,7 +31,6 @@ record Limit(int offset, int multiplier, @Nullable IntSupplier source) {
         return new Limit(this.offset + delta, this.multiplier, this.source);
     }
 
-    /** The lower of two limits, or the fallback when they read different sources. */
     static Limit min(Limit first, Limit second, Limit fallback) {
         if (first.equals(HIGHEST) || second.equals(LOWEST)) {
             return second;
@@ -49,7 +47,6 @@ record Limit(int offset, int multiplier, @Nullable IntSupplier source) {
         return first.offset <= second.offset ? first : second;
     }
 
-    /** The higher of two limits, or the fallback when they read different sources. */
     static Limit max(Limit first, Limit second, Limit fallback) {
         if (first.equals(LOWEST) || second.equals(HIGHEST)) {
             return second;

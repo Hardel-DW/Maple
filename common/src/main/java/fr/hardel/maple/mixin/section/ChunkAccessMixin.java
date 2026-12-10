@@ -16,10 +16,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
-/**
- * An imposter reads everything from the chunk it wraps: its own sections only take the writes vanilla throws away, and its sky sources are the wrapped ones.
- * A proto chunk of a level shares its block data from the start; one built for an upgrade or by a mod outside a level has no level to share with.
- */
 @Mixin(ChunkAccess.class)
 public abstract class ChunkAccessMixin {
     @Shadow

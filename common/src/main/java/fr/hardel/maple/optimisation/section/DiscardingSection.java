@@ -6,7 +6,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.PalettedContainerFactory;
 
-/** The slot of an imposter: it reads as a fresh section, air and the default biome, and drops every write, as vanilla drops the imposter's own sections. */
 public final class DiscardingSection extends LevelChunkSection {
     DiscardingSection(PalettedContainerFactory factory) {
         super(factory);
@@ -18,6 +17,6 @@ public final class DiscardingSection extends LevelChunkSection {
     }
 
     @Override
-    public void fillBiomesFromNoise(BiomeResolver biomeResolver, int quartMinX, int quartMinY, int quartMinZ) {
+    public void fillBiome(BiomeResolver biomeResolver, int minX, int minY, int minZ) {
     }
 }

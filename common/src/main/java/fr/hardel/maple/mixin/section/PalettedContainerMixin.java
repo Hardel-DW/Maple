@@ -28,18 +28,18 @@ public abstract class PalettedContainerMixin<T> implements SingleValueSharing {
 
     @Redirect(
         method = {
-            "<init>(Ljava/lang/Object;Lnet/minecraft/world/level/chunk/Strategy;)V",
+            "<init>(Ljava/lang/Object;Lnet/minecraft/world/level/chunk/Strategy;I)V",
+            "<init>(Lnet/minecraft/world/level/chunk/Strategy;I)V",
             "<init>(Lnet/minecraft/world/level/chunk/PalettedContainer;)V",
             "<init>(Lnet/minecraft/world/level/chunk/Strategy;Lnet/minecraft/world/level/chunk/Configuration;Lnet/minecraft/util/BitStorage;Lnet/minecraft/world/level/chunk/Palette;)V"
         },
         at = @At(value = "NEW", target = "(Ljava/lang/String;)Lnet/minecraft/util/ThreadingDetector;"),
-        require = 3
+        require = 4
     )
     private static ThreadingDetector maple$noDetector(String name) {
         return NO_CHECK;
     }
 
-    /** The one vanilla path that writes into a data in place, so it never reuses one: that data may be shared. */
     @Redirect(
         method = "read",
         at = @At(

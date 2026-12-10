@@ -5,7 +5,6 @@ import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 import net.minecraft.world.level.levelgen.material.rule.RuleEvaluator;
 import org.jspecify.annotations.Nullable;
 
-/** Vanilla's sequence, first result wins, where an entry is skipped for a block outside its guard: it would have returned nothing. */
 final class GuardedSequence implements RuleEvaluator {
     private final MaterialRuleContext context;
     private final RuleEvaluator[] rules;

@@ -1,4 +1,4 @@
-package fr.hardel.maple.mixin.terrain;
+package fr.hardel.maple.mixin.chunk;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

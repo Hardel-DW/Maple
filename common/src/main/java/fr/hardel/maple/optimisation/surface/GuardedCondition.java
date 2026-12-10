@@ -4,10 +4,6 @@ import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
 import net.minecraft.world.level.levelgen.material.condition.ConditionEvaluator;
 import org.jspecify.annotations.Nullable;
 
-/**
- * A condition false outside its possible guard and true inside its certain one. Between both its vanilla evaluator decides; without one the two guards
- * are the same and the possible guard alone decides.
- */
 final class GuardedCondition implements ConditionEvaluator {
     private final MaterialRuleContext context;
     private final Guard possible;

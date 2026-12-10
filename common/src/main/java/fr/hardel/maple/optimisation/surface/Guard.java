@@ -1,6 +1,5 @@
 package fr.hardel.maple.optimisation.surface;
 
-/** Bounds as plain ints for the test of each block, resolved again at each column when a limit reads the column. */
 final class Guard {
     private final Bounds bounds;
     private int minY;

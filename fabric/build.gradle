@@ -6,18 +6,9 @@ base {
 	archivesName = "Maple-fabric-${minecraftMajor}"
 }
 
-fabricApi {
-	configureTests {
-		createSourceSet = true
-		modId = "maple-gametest"
-		eula = true
-	}
-}
-
 dependencies {
 	minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
-	gametestImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
 }
 
 loom {

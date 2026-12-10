@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Every level chunk goes through this constructor, promoted from a proto chunk or read from disk. */
 @Mixin(LevelChunk.class)
 public abstract class LevelChunkMixin {
     @Shadow
