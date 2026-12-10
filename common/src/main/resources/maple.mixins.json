@@ -9,6 +9,7 @@
 		"section.PalettedContainerMixin",
 		"chunk.ChunkUnloadMixin",
 		"chunk.PoiManagerMixin",
+		"chunk.BiomeMixin",
 		"chunk.BlenderMixin",
 		"chunk.ChunkTerrainBuilderMixin",
 		"pathfinding.PathFinderMixin",
